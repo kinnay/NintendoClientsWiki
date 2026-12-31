@@ -270,7 +270,7 @@ The media_type parameter was renamed to auth_type. The challenge and challenge_s
 | application_id | Title id (`%016x`) |
 | application_version | Title version (`%08x`) |
 | device_auth_token | Device token from [dauth server](DAuth-Server) |
-| media_type | `GAMECARD` |
+| auth_type | `GAMECARD` |
 | gvt | Base64-encoded challenge reply, based on the seed and value from the [challenge](#challenge-request) (88 bytes) |
 | cert | Base64-encoded gamecard certificate (512 bytes) |
 | challenge | Challenge |
