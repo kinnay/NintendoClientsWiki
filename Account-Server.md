@@ -176,10 +176,10 @@ Checks if the given NNID is in use.
 It will give this error if it is in use:
 ```
 <errors> 
-	<error> 
-		<code>0100</code> 
-		<message>Account ID already exists</message> 
-	</error> 
+  <error> 
+    <code>0100</code> 
+    <message>Account ID already exists</message> 
+  </error> 
 </errors>
 ```
 Otherwise it will return nothing, still with the content type of `text/xml`.
@@ -187,44 +187,84 @@ Otherwise it will return nothing, still with the content type of `text/xml`.
 ### POST /v1/api/people
 Creates a new NNID.
 
-The console sends an xml request containing the user data:
+The console sends an xml request containing the user data (some information may be omitted):
 ```
 <person>
-  <birth_date>BIRTHDAY IN YYYY-MM-DD FORMAT</birth_date>
-  <user_id>USERNAME</user_id>
-  <password>PASSWORD</password>
-  <country>COUNTRY</country>
-  <language>LANGUAGE</language>
-  <tz_name>TIMEZONE NAME</tz_name>
+  <birth_date>0000-00-00</birth_date>
+  <user_id>Kinnay-WiiU</user_id>
+  <password>...</password>
+  <country>XX</country>
+  <language>xx</language>
+  <tz_name>...</tz_name>
   <agreement>
-    <agreement_date>TIME OF AGREEMENT</agreement_date>
-    <country>COUNTRY</country>
+    <agreement_date>0000-00-00T00:00:00</agreement_date>
+    <country>XX</country>
+    <location>https://account.nintendo.net/v1/api/content/agreements/Nintendo-Network-EULA/0000</location>
     <type>NINTENDO-NETWORK-EULA</type>
-    <version>VERSION OF AGREEMENT</version>
+    <version>0000</version>
   </agreement>
   <email>
-    <address>EMAIL</address>
+    <address>...</address>
     <owned>N</owned>
     <parent>N</parent>
     <primary>Y</primary>
     <validated>N</validated>
     <type>DEFAULT</type>
   </email>
-  <gender>M or F</gender>
-  <region>REGION CODE</region>
-  <marketing_flag>N</marketing_flag>
-  <off_device_flag>N</off_device_flag>
   <mii>
-    <name>MII NAME</name>
+    <name>...</name>
     <primary>Y</primary>
-    <data>MII DATA IN BASE64</data>
+    <data>...</data>
   </mii>
+  <parental_consent>
+    <scope>1</scope>
+    <consent_date>0000-00-00T00:00:00</consent_date>
+    <approval_id>0</approval_id>
+  </parental_consent>
+  <gender>F or M</gender>
+  <region>...</region>
+  <marketing_flag>N</marketing_flag>
+  <device_attributes>
+    <device_attribute>
+      <name>uuid_account</name>
+      <value>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</value>
+    </device_attribute>
+    <device_attribute>
+      <name>uuid_common</name>
+      <value>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</value>
+    </device_attribute>
+    <device_attribute>
+      <name>cafe_nex_account</name>
+      <value>L1_1234567890</value>
+    </device_attribute>
+    <device_attribute>
+      <name>cafe_nex_password</name>
+      <value>...</value>
+    </device_attribute>
+    <device_attribute>
+      <name>ctr_nex_environment</name>
+      <value>Lx/Dx/Sx/Tx/Jx (default: L1)</value>
+    </device_attribute>
+    <device_attribute>
+      <name>persistent_id</name>
+      <value>00000000</value>
+    </device_attribute>
+    <device_attribute>
+      <name>transferable_id_base</name>
+      <value>0000000000000000</value>
+    </device_attribute>
+    <device_attribute>
+      <name>transferable_id_base_common</name>
+      <value>0000000000000000</value>
+    </device_attribute>
+  </device_attributes>
+  <off_device_flag>N</off_device_flag>
 </person>
 ```
 On success it sends back the user's PID:
 ```
-<person> 
-	<pid>1234567890</pid> 
+<person>
+  <pid>1798037410</pid> 
 </person>
 ```
 
@@ -245,16 +285,16 @@ Sometimes, the cause tag is closed immediately (`<cause/>`). Sometimes, it is om
 In some cases it can give multiple errors in the same response like this:
 ```
 <errors>
-	<error>
-		<cause>data</cause>
-		<code>0002</code>
-		<message>data format is invalid</message>
-	</error>
-	<error>
-		<cause>X-Nintendo-Region</cause>
-		<code>0002</code>
-		<message>X-Nintendo-Region format is invalid</message>
-	</error>
+  <error>
+    <cause>data</cause>
+    <code>0002</code>
+    <message>data format is invalid</message>
+  </error>
+  <error>
+    <cause>X-Nintendo-Region</cause>
+    <code>0002</code>
+    <message>X-Nintendo-Region format is invalid</message>
+  </error>
 </errors>
 
 ```
